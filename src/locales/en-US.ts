@@ -1,0 +1,87 @@
+export default {
+  nav: {
+    demo: 'Demo',
+    knowledge: 'Knowledge',
+    about: 'About',
+    theme_light: 'Light',
+    theme_dark: 'Dark',
+    locale_switch: 'Switch language',
+  },
+  app: {
+    title: 'WebAuthn Animation',
+  },
+  flow: {
+    ceremony_registration: 'Registration',
+    ceremony_authentication: 'Authentication',
+    step: 'Step',
+    of: 'of',
+    play: 'Play',
+    pause: 'Pause',
+    prev: 'Previous',
+    next: 'Next',
+    restart: 'Restart',
+    input: 'Input',
+    output: 'Output',
+    decoded: 'Decoded',
+    auth_modal_title: 'Authenticator',
+    auth_modal_body: 'Confirm your identity (touch / biometric).',
+    auth_modal_confirm: 'Confirm',
+    reg: {
+      step1: { title: 'Begin registration', desc: 'The browser asks the server to start registration.' },
+      step2: { title: 'Server sends options', desc: 'The server returns PublicKeyCredentialCreationOptions with a fresh challenge.' },
+      step3: { title: 'Browser calls WebAuthn API', desc: 'navigator.credentials.create() is invoked with the options.' },
+      step4: { title: 'Authenticator prompt', desc: 'The user confirms on the authenticator (biometric / touch / PIN).' },
+      step5: { title: 'Authenticator returns credential', desc: 'A new keypair is created; the public key + attestation are returned. The private key never leaves.' },
+      step6: { title: 'Browser sends credential', desc: 'The credential is serialized and POSTed to /register/finish.' },
+      step7: { title: 'Server verifies', desc: 'The server verifies the attestation signature and stores the public key.' },
+      step8: { title: 'Server responds', desc: 'Success is returned to the browser.' },
+      step9: { title: 'Registered', desc: 'Credential is now registered.' },
+    },
+    auth: {
+      step1: { title: 'Begin login', desc: 'The browser asks the server to start authentication.' },
+      step2: { title: 'Server sends options', desc: 'Server returns PublicKeyCredentialRequestOptions with allowed credential ids and a fresh challenge.' },
+      step3: { title: 'Browser calls WebAuthn API', desc: 'navigator.credentials.get() is invoked with the options.' },
+      step4: { title: 'Authenticator prompt', desc: 'The user confirms on the authenticator (biometric / touch / PIN).' },
+      step5: { title: 'Authenticator signs assertion', desc: 'The authenticator signs authenticatorData + clientDataJSON hash with the private key. The signature is returned; the private key never leaves.' },
+      step6: { title: 'Browser sends assertion', desc: 'The assertion is serialized and POSTed to /login/finish.' },
+      step7: { title: 'Server verifies', desc: 'The server verifies the signature against the stored public key, checks origin + challenge + counter.' },
+      step8: { title: 'Server responds', desc: 'Success is returned; user is logged in.' },
+      step9: { title: 'Authenticated', desc: 'Login complete — no password was used.' },
+    },
+  },
+  knowledge: {
+    title: 'Knowledge',
+    sections: {
+      what: {
+        title: 'What is WebAuthn',
+        body: 'WebAuthn is a W3C standard for passwordless authentication using public-key cryptography. It is the browser-facing part of FIDO2. Instead of sending a password to the server, the user proves possession of a private key by signing a challenge.',
+      },
+      actors: {
+        title: 'The Four Actors',
+        body: 'Client (browser) — runs the WebAuthn JS API. Relying Party (RP / server) — issues challenges, stores public keys. Authenticator — holds the private key; platform (Touch ID, Windows Hello) or roaming (YubiKey). Attestation CA — vouches for authenticator provenance (optional).',
+      },
+      phishing: {
+        title: 'Why phishing-resistant',
+        body: 'The origin is embedded in clientDataJSON, signed by the authenticator, and verified by the server. A fake site cannot obtain a valid signature for the real RP — the authenticator will refuse to sign for a mismatched origin.',
+      },
+      attestation_vs_assertion: {
+        title: 'Attestation vs Assertion',
+        body: 'Attestation happens once, at registration — proves a genuine authenticator created a new keypair. Assertion happens every login — proves the holder of the private key is initiating this sign-in.',
+      },
+      passkeys: {
+        title: 'Passkeys',
+        body: 'Passkeys are syncable WebAuthn credentials — the private key is backed up via the OS cloud (iCloud Keychain, Google Password Manager). This solves the device-loss problem while keeping the phishing-resistant property.',
+      },
+      glossary: {
+        title: 'Glossary',
+        body: 'Relying Party (RP) — the website. RP ID — domain bound to the credential. Credential ID — opaque id for the keypair. Challenge — random nonce per ceremony. Origin — scheme + host + port. Counter — monotonic, detects clones. User Presence (UP) — user is there. User Verification (UV) — user is identified (biometric/PIN).',
+      },
+    },
+  },
+  about: {
+    title: 'About',
+    body: 'A pure-frontend demonstration of the WebAuthn registration and authentication ceremonies. No data is sent anywhere — all credentials and signatures are mocked. Built with Vue 3, Vite, Tailwind CSS, and GSAP.',
+    spec_link: 'W3C WebAuthn Level 3 specification',
+    spec_url: 'https://www.w3.org/TR/webauthn-3/',
+  },
+}

@@ -1,0 +1,87 @@
+export default {
+  nav: {
+    demo: '演示',
+    knowledge: '科普',
+    about: '关于',
+    theme_light: '浅色',
+    theme_dark: '深色',
+    locale_switch: '切换语言',
+  },
+  app: {
+    title: 'WebAuthn 动画演示',
+  },
+  flow: {
+    ceremony_registration: '注册',
+    ceremony_authentication: '认证',
+    step: '步骤',
+    of: '/',
+    play: '播放',
+    pause: '暂停',
+    prev: '上一步',
+    next: '下一步',
+    restart: '重新开始',
+    input: '输入',
+    output: '输出',
+    decoded: '解码',
+    auth_modal_title: '认证器',
+    auth_modal_body: '请确认身份（触摸 / 生物识别）。',
+    auth_modal_confirm: '确认',
+    reg: {
+      step1: { title: '开始注册', desc: '浏览器请求服务器开始注册流程。' },
+      step2: { title: '服务器下发选项', desc: '服务器返回 PublicKeyCredentialCreationOptions，包含新的 challenge。' },
+      step3: { title: '浏览器调用 WebAuthn API', desc: '调用 navigator.credentials.create() 并传入选项。' },
+      step4: { title: '认证器提示', desc: '用户在认证器上确认（生物识别 / 触摸 / PIN）。' },
+      step5: { title: '认证器返回凭据', desc: '生成新密钥对；返回公钥与证明。私钥永不外泄。' },
+      step6: { title: '浏览器发送凭据', desc: '凭据被序列化后 POST 到 /register/finish。' },
+      step7: { title: '服务器校验', desc: '服务器验证证明签名并存储公钥。' },
+      step8: { title: '服务器响应', desc: '向浏览器返回成功。' },
+      step9: { title: '注册完成', desc: '凭据已注册。' },
+    },
+    auth: {
+      step1: { title: '开始登录', desc: '浏览器请求服务器开始认证流程。' },
+      step2: { title: '服务器下发选项', desc: '服务器返回 PublicKeyCredentialRequestOptions，包含允许的凭据 ID 与新的 challenge。' },
+      step3: { title: '浏览器调用 WebAuthn API', desc: '调用 navigator.credentials.get() 并传入选项。' },
+      step4: { title: '认证器提示', desc: '用户在认证器上确认（生物识别 / 触摸 / PIN）。' },
+      step5: { title: '认证器签名断言', desc: '认证器用私钥对 authenticatorData + clientDataJSON 的哈希签名。返回签名；私钥永不外泄。' },
+      step6: { title: '浏览器发送断言', desc: '断言被序列化后 POST 到 /login/finish。' },
+      step7: { title: '服务器校验', desc: '服务器用已存储的公钥校验签名，并检查 origin、challenge、计数器。' },
+      step8: { title: '服务器响应', desc: '返回成功，用户已登录。' },
+      step9: { title: '认证完成', desc: '登录完成 —— 全程未使用密码。' },
+    },
+  },
+  knowledge: {
+    title: '科普',
+    sections: {
+      what: {
+        title: '什么是 WebAuthn',
+        body: 'WebAuthn 是 W3C 制定的基于公钥密码学的无密码认证标准，是 FIDO2 的浏览器侧。用户不再向服务器发送密码，而是通过私钥对 challenge 签名来证明身份。',
+      },
+      actors: {
+        title: '四个角色',
+        body: '客户端（浏览器）—— 运行 WebAuthn JS API。依赖方（RP / 服务器）—— 下发 challenge，存储公钥。认证器 —— 持有私钥；平台认证器（Touch ID、Windows Hello）或外置认证器（YubiKey）。证明 CA —— 为认证器来源背书（可选）。',
+      },
+      phishing: {
+        title: '为何抗钓鱼',
+        body: 'origin 被写入 clientDataJSON，由认证器签名，并由服务器校验。假冒网站无法获得针对真实 RP 的有效签名 —— 当 origin 不匹配时认证器会拒绝签名。',
+      },
+      attestation_vs_assertion: {
+        title: '证明 (Attestation) 与 断言 (Assertion)',
+        body: '证明发生在注册时（一次性）—— 证明真正的认证器生成了新密钥对。断言发生在每次登录 —— 证明私钥持有者正在发起本次登录。',
+      },
+      passkeys: {
+        title: '通行密钥 (Passkeys)',
+        body: 'Passkeys 是可同步的 WebAuthn 凭据 —— 私钥通过操作系统云（iCloud 钥匙串、Google 密码管理器）备份。在保持抗钓鱼特性的同时解决了设备丢失问题。',
+      },
+      glossary: {
+        title: '术语表',
+        body: '依赖方 (RP) —— 网站。RP ID —— 与凭据绑定的域名。凭据 ID —— 密钥对的不透明标识。Challenge —— 每次仪式的随机数。Origin —— 协议 + 主机 + 端口。计数器 —— 单调递增，用于检测克隆。用户存在 (UP) —— 用户在场。用户验证 (UV) —— 用户身份已识别（生物识别 / PIN）。',
+      },
+    },
+  },
+  about: {
+    title: '关于',
+    body: '一个纯前端的 WebAuthn 注册与认证流程演示。所有数据均不外发 —— 凭据与签名全部为模拟生成。使用 Vue 3、Vite、Tailwind CSS、GSAP 构建。',
+    spec_link: 'W3C WebAuthn Level 3 规范',
+    spec_url: 'https://www.w3.org/TR/webauthn-3/',
+  },
+}
